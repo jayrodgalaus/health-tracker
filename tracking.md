@@ -70,6 +70,18 @@ The following are **aspirational benchmarks**, not recorded achievements or stri
 
 **Comparison with earlier reported baseline (date unknown):** First pull-up set 4 → 5 reps (total 11 → 11); push-ups 28 → 30 reps; squats 48 reps across three sets → 45 reps across four sets. Lateral raises changed from 2 × 6 at 6 kg to 3 × 10 at 3 kg, so they are not a like-for-like load comparison.
 
+### 2026-11-22 — Workout
+
+| Exercise | Sets | Total / load | Notes |
+| --- | --- | --- | --- |
+| Pull-ups | 5, 5, 5 reps | **15 reps** | Achieved the previously proposed 5/5/5 clean-rep target, based on the reported reps |
+| Push-ups | 12, 12, 13 reps | **37 reps** | User described the sets as reaching failure; precise set(s) not specified |
+| Squats | Skipped | **0 sets logged** | No squats performed; personal reason deliberately not recorded in this public file |
+| Dumbbell lateral raises | 11, 11, 11 reps | **33 reps**, using 3 kg dumbbells | Same load as the November 21 workout |
+| Walking | Approximately 3.6 km | **~3.6 km** | Duration and pace not recorded |
+
+**Compared with November 21:** Pull-ups 11 → 15 total reps (+4), push-ups 30 → 37 (+7), and lateral raises at 3 kg 30 → 33 (+3). Walking reported ~3.0 → ~3.6 km. Squats were skipped, not treated as a performance decline.
+
 ## Future workout log
 
 When a new workout is reported, append a dated entry rather than overwriting earlier results. If the workout date isn't stated, write **“date unknown; reported YYYY-MM-DD”** instead of guessing.
@@ -90,4 +102,4 @@ Suggested format:
 
 ---
 
-_Last conversation-based update: November 21, 2026. This standalone Markdown journal is not part of the app's local Dexie data model._
+_Last conversation-based update: November 22, 2026. This standalone Markdown journal is not part of the app's local Dexie data model._
