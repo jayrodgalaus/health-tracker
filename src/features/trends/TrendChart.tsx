@@ -4,6 +4,8 @@ import {
   summarizeTrendMetric, TREND_METRICS, type TrendDay, type TrendMetric
 } from '../../domain/trends'
 import { fluidTo, kilogramsTo } from '../../domain/units'
+import { TrendDownloadMenu } from './TrendDownloadMenu'
+import type { GraphExport } from '../../domain/trendGraphExport'
 
 interface Props { days: readonly TrendDay[]; metric: TrendMetric; profile: Profile }
 
@@ -30,17 +32,32 @@ export function TrendChart({ days, metric, profile }: Props) {
   const xAt=(i:number)=>i*44+25
   const format=(v:number)=>Number(v.toFixed(1)).toLocaleString()
   const summary=summarizeTrendMetric(days,metric)
+  const description = summary.knownDays + ' of ' + days.length + ' dates have known values; ' +
+    summary.partialDays + ' partial and ' + summary.missingDays + ' missing.' +
+    (metric === 'expenditureKcal' || metric === 'differenceKcal' ? ' Estimates, not measurements.' : '')
+  const graph: GraphExport = {
+    title: meta.label, description, unit,
+    points: records.map(record => ({
+      date: record.day,
+      value: record.value,
+      partial: record.partial,
+      text: record.value === null
+        ? 'Not recorded / not assessable'
+        : (record.partial ? 'At least ' : '') + format(record.value) + ' ' + unit
+    }))
+  }
   const interval=days.length>60?7:days.length>14?3:1
   const label=meta.label+' from '+(days[0]?.day??'')+' to '+(days.at(-1)?.day??'')
   const weightPoints=records.flatMap((r,i)=>r.value===null?[]:[xAt(i)+11+','+weightY(r.value)])
   return <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4"
     aria-label={meta.label+' trend'}>
-    <div>
-      <h3 className="font-bold">{meta.label}</h3>
-      <p className="mt-1 text-xs leading-5 text-slate-600">
-        {summary.knownDays} of {days.length} dates have known values; {summary.partialDays} partial and {summary.missingDays} missing.
-        {metric==='expenditureKcal'||metric==='differenceKcal' ? ' Estimates, not measurements.' : ''}
-      </p>
+    <div className="flex items-start justify-between gap-2">
+      <div className="min-w-0">
+        <h3 className="font-bold">{meta.label}</h3>
+        <p className="mt-1 text-xs leading-5 text-slate-600">{description}</p>
+      </div>
+      <TrendDownloadMenu graph={graph} start={days[0]?.day ?? ''}
+        end={days.at(-1)?.day ?? ''} />
     </div>
     {present.length===0?<p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-600">
       No assessable {meta.label.toLowerCase()} values in this range. Blank does not mean zero.

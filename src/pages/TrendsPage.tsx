@@ -146,7 +146,7 @@ export function TrendsPage({ profile }: { profile:Profile }) {
       </section>
       <section aria-label="Activity trends" className="space-y-4">
         <h2 className="text-xl font-bold">Activity history</h2>
-        <WeekActivityChart weeks={series.weeks} />
+        <WeekActivityChart weeks={series.weeks} rangeStart={start} rangeEnd={end} />
       </section>
       <section aria-labelledby="adherence-heading" className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5">
         <h2 id="adherence-heading" className="text-xl font-bold">Calendar alignment</h2>
